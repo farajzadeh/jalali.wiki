@@ -66,6 +66,41 @@ that whole time, unseen.
 **Uncommitted work is untested work.** That is the lesson, and it cost more
 than the bug did.
 
+## A nudge can report success without submitting
+
+The third cx bug, and the nastiest. `cx nudge` pastes into the pane and then
+sends Enter. tmux delivers both immediately; the TUI drains them at its own
+pace, and an Enter arriving while a large paste is still being read is
+absorbed **into** the paste. The prompt then sits in the input box, complete
+and unsent, while cx reports `sent`.
+
+A driver that trusts "sent" waits forever on a session it never actually asked
+anything — and the session merely looks idle.
+
+It is a race, so it passed the first reproduction attempt. Six consecutive
+40-line nudges reproduced it. The wait before Enter now scales with payload
+size, and the pane is checked for a pending-paste marker with one retry.
+
+Found by a driver mid-run, on a 30-line prompt, after dozens of shorter ones
+had landed cleanly. **The driver's own handling was the right one**: it
+repaired the stall with a bare Enter rather than re-nudging, which would have
+concatenated a second copy onto the pending buffer.
+
+## Agreement is not verification
+
+The holiday data was self-consistent and wrong. The reviewer's fixture matched
+the implementation — but both descended from the same source, so the match
+proved nothing. Twenty-three of thirty-seven dates were wrong, and the
+agreement never wavered.
+
+Two sessions only catch this when their *evidence* is independent, not just
+their reasoning. The fix was to demand published citations and to make the
+type distinguish a sighting report from a calendar page. Worth designing for
+from the start if correctness depends on facts neither session can derive.
+
+Related: **`approximate: true` was doing two jobs** — "cannot be known until
+observation" and "we did not check". Any flag that means both means neither.
+
 ## Two sessions can duplicate effort
 
 Not a failure exactly, but a cost. The reviewer built a browser harness and an
