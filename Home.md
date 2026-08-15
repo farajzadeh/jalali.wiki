@@ -58,6 +58,11 @@ It will tell you a session's last turn ended, or that it has gone quiet
 mid-tool-call. It will not tell you whether the work is done. That is the
 driver's job, and keeping it there is what makes the whole thing debuggable.
 
+Built with [**cx**](https://github.com/farajzadeh/cx) — a tool for running
+Claude Code on servers over SSH. Its
+[wiki](https://github.com/farajzadeh/cx/wiki) has the general playbook; these
+pages are one build in detail.
+
 ## Start here
 
 1. **[Setup](1-Setup)** — installing cx, provisioning a server, and the one

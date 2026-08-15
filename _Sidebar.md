@@ -11,6 +11,9 @@
 
 **[Command Reference](Command-Reference)**
 
+**[cx](https://github.com/farajzadeh/cx)**
+· [its wiki](https://github.com/farajzadeh/cx/wiki)
+
 ---
 
 *Every command in these pages
